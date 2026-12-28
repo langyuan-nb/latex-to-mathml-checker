@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaTeX to MathML checker: paste a page, see which equations convert | Langyuan</title>
+<meta name="description" content="Free tool. Paste LaTeX text and see how many of its equations convert to MathML, and which ones do not. It runs in your browser and nothing is uploaded.">
+<link rel="stylesheet" href="temml/Temml-Local.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#10223a;background:#fff;font:18px/1.65 Inter,Arial,sans-serif}header{background:#4fb3e8;padding:22px max(5vw,18px) 44px}header a{color:inherit;font:600 22px Outfit,Arial,sans-serif;text-decoration:none}.w{max-width:46rem;margin:auto}h1,h2{font-family:Outfit,Arial,sans-serif;font-weight:600;line-height:1.15;text-wrap:balance}h1{font-size:clamp(32px,5vw,48px);margin:36px 0 14px}h2{font-size:27px;margin:1.9em 0 .5em}main{padding:8px max(5vw,18px) 64px}main a{color:#0c5a8a}pre{background:#10223a;color:#fff;padding:18px;border-radius:10px;overflow-x:auto;font-size:15px;line-height:1.5}code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}:focus-visible{outline:3px solid #b04a00;outline-offset:2px}footer{background:#10223a;color:#c6d3e0;padding:24px max(5vw,18px);font-size:15px}footer a{color:#8fd2f5}textarea{width:100%;min-height:190px;font:16px/1.5 ui-monospace,Consolas,monospace;padding:14px;border:2px solid #10223a;border-radius:10px;color:#10223a;background:#fff}label{font-weight:600;display:block;margin:1.2em 0 .4em}button{font:600 17px Inter,Arial,sans-serif;background:#10223a;color:#fff;border:0;border-radius:10px;padding:12px 20px;margin:10px 8px 0 0;cursor:pointer}button.s{background:#fff;color:#10223a;border:2px solid #10223a}#sum{font-weight:600;font-size:20px;margin:1.4em 0 .4em}#out{list-style:none;padding:0}#out>li{border-top:1px solid #9db0c2;padding:14px 0}.m{overflow-x:auto;overflow-y:hidden;padding:6px 0;font-size:1.1em}.bad{border-left:5px solid #a03000;padding-left:14px}#out pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}summary{cursor:pointer;color:#0c5a8a}.n{font-size:16px}</style></head><body>
+<header><div class="w"><a href="https://langyuan.pages.dev/">Langyuan</a><h1>LaTeX to MathML checker</h1><p>Paste one equation or a whole page of LaTeX. You will see how many equations convert to MathML, which screen readers can work with, and which ones need attention.</p></div></header>
+<main><div class="w">
+<label for="src">Your LaTeX</label>
+<textarea id="src" spellcheck="false" aria-describedby="hint">\newcommand{\R}{\mathbb{R}}
+For all $x,y \in \R$ we have
+\[ |x+y| \leq |x| + |y| . \]</textarea>
+<p id="hint" class="n">You can include your own \newcommand lines. The text stays in your browser and is not uploaded.</p>
+<button id="go" type="button">Check the equations</button><button id="copy" type="button" class="s">Copy all MathML</button>
+<p id="sum" role="status"></p><ol id="out"></ol>
+<noscript><p>This tool needs JavaScript, because the conversion runs in your browser.</p></noscript>
+<h2>What this does not tell you</h2>
+<p>An equation that converts is not yet an accessible page. Headings, reading order, figures and tables matter as well. The MathML can also differ from what the author meant, so compare each result with your original.</p>
+<p>We wrote down <a href="https://langyuan.pages.dev/latex-to-accessible-pdf">what broke when we did this for a real textbook section</a>.</p>
+<h2>If many of them fail</h2>
+<p>Send us two pages that are already public. We will return them free of charge as a tagged PDF or a web page, with the checker’s report: <a href="mailto:contact@langyuan666.com">contact@langyuan666.com</a>.</p>
+</div></main><footer><div class="w">The conversion uses <a href="https://temml.org/">Temml</a> by Ron Kok (<a href="temml/LICENSE.txt">MIT licence</a>). Shanxi Langyuan Culture Media Co., Ltd.</div></footer>
+<script src="temml/temml.min.js"></script><script src="checker.js"></script></body></html>
