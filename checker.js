@@ -13,10 +13,18 @@
   }
   // take \newcommand and similar lines out of the text
   function definitions(s) {
-    const re = /\\(?:(?:re)?newcommand|providecommand|DeclareMathOperator)\*?/g;
+    const re = /\\(?:(?:re)?newcommand|providecommand|DeclareMathOperator)\*?|\\def(?=\s*\\)/g;
     const defs = new Map(); let rest = "", last = 0, m;
     while ((m = re.exec(s))) {
       let k = re.lastIndex;
+      if (m[0] === "\\def") {
+        // \def\name#1#2{...} with plain parameters only
+        const d = /^\s*(\\[A-Za-z]+|\\.)((?:#\d)*)\s*(?=\{)/.exec(s.slice(k)), z = d ? group(s, k + d[0].length) : -1;
+        if (z < 0) continue;
+        defs.set(d[1], { tex: "\\def" + d[1] + d[2] + s.slice(k + d[0].length, z) });
+        rest += s.slice(last, m.index); last = z; re.lastIndex = z;
+        continue;
+      }
       const name = /^\s*(?:\{\s*(\\[A-Za-z]+|\\.)\s*\}|(\\[A-Za-z]+|\\.))\s*((?:\[[^\]]*\]\s*)*)/.exec(s.slice(k));
       if (!name) continue;
       const e = group(s, k + name[0].length);
@@ -25,8 +33,8 @@
       const opts = name[3].match(/\[[^\]]*\]/g) || [], count = opts.length ? parseInt(opts[0].slice(1), 10) || 0 : 0;
       if (/DeclareMathOperator/.test(m[0])) bodyTex = "\\operatorname" + (m[0].endsWith("*") ? "*" : "") + "{" + bodyTex + "}";
       const params = Array.from({ length: Math.min(count, 9) }, (_, j) => "#" + (j + 1)).join("");
-      // a default value for the first argument is not supported, so leave such a command undefined
-      if (opts.length < 2) defs.set(name[1] || name[2], "\\def" + (name[1] || name[2]) + params + "{" + bodyTex + "}");
+      const cmd = name[1] || name[2];
+      defs.set(cmd, { tex: "\\def" + cmd + params + "{" + bodyTex + "}", first: opts.length > 1 ? opts[1].slice(1, -1) : undefined });
       rest += s.slice(last, m.index); last = e; re.lastIndex = e;
     }
     return [defs, rest + s.slice(last)];
@@ -35,7 +43,29 @@
   function needed(tex, defs) {
     const seen = new Set(), todo = [tex]; let r = "";
     while (todo.length) for (const c of todo.pop().match(/\\(?:[A-Za-z]+|.)/g) || [])
-      if (defs.has(c) && !seen.has(c)) { seen.add(c); r += defs.get(c); todo.push(defs.get(c)); }
+      if (defs.has(c) && !seen.has(c)) { seen.add(c); const t = defs.get(c).tex, cut = t.indexOf("{");
+        r += t.slice(0, cut) + optional(t.slice(cut), defs); todo.push(t + (defs.get(c).first || ""));  }
+    return r;
+  }
+  // write the optional first argument as a normal one: \cmd[a]{b} -> \cmd{a}{b}, \cmd{b} -> \cmd{default}{b}
+  function optional(tex, defs) {
+    let r = "";
+    for (let i = 0; i < tex.length;) {
+      if (tex[i] !== "\\") { r += tex[i++]; continue; }
+      const c = /^\\(?:[A-Za-z]+|[\s\S]?)/.exec(tex.slice(i))[0], d = defs.get(c);
+      r += c; i += c.length;
+      if (!d || d.first === undefined) continue;
+      let k = i, value = d.first;
+      while (/\s/.test(tex[k] || "")) k++;
+      if (tex[k] === "[") {
+        let depth = 0, e = k + 1;
+        for (; e < tex.length && (depth || tex[e] !== "]"); e++) {
+          if (tex[e] === "\\") e++; else if (tex[e] === "{") depth++; else if (tex[e] === "}") depth--;
+        }
+        if (e < tex.length) { value = tex.slice(k + 1, e); i = e + 1; }
+      }
+      r += "{" + optional(value, defs) + "}";
+    }
     return r;
   }
   function find(s) {
@@ -57,7 +87,7 @@
       const li = document.createElement("li"), n = document.createElement("div");
       n.className = "n"; li.append(n);
       try {
-        const full = needed(q.tex, defs) + q.tex;
+        const full = needed(q.tex, defs) + optional(q.tex, defs);
         const ml = temml.renderToString(full, { displayMode: q.display, throwOnError: true, xml: true, trust: false, annotate: false });
         n.textContent = "Equation " + (i + 1) + ": converted";
         const v = document.createElement("div"); v.className = "m"; v.tabIndex = 0;

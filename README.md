@@ -6,7 +6,7 @@ Try it: https://langyuan.pages.dev/latex-to-mathml
 
 - It runs in your browser. The text is not uploaded.
 - It reads `$...$`, `$$...$$`, `\(...\)`, `\[...\]` and the common amsmath environments.
-- It reads your own `\newcommand` and `\DeclareMathOperator` lines. Commands with a default argument are not supported yet.
+- It reads your own `\newcommand`, `\def` and `\DeclareMathOperator` lines, including commands with a default first argument such as `\newcommand{\norm}[2][2]{...}`. `\def` works with plain parameters (`#1#2`) only.
 - Each equation that fails is shown with the reason.
 
 ## Run it yourself
