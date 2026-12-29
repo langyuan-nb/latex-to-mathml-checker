@@ -19,6 +19,8 @@ We used Section 1.3 of *Basic Analysis* by Jiří Lebl, an openly licensed textb
 
 A conversion without errors does not prove that the MathML means what the author meant. Compare each result with your original.
 
+To make a whole tagged PDF from LaTeX, see our worked example: [textbook-to-accessible-pdf](https://github.com/langyuan-nb/textbook-to-accessible-pdf).
+
 ## Found an equation that should convert?
 
 Please open an issue with the LaTeX. If you use a screen reader and something reads badly, we would like to know that too.
