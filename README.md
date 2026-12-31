@@ -21,6 +21,10 @@ A conversion without errors does not prove that the MathML means what the author
 
 To make a whole tagged PDF from LaTeX, see our worked example: [textbook-to-accessible-pdf](https://github.com/langyuan-nb/textbook-to-accessible-pdf).
 
+## If you only have the PDF
+
+Our [quick PDF accessibility check](https://langyuan.pages.dev/pdf-check) opens a PDF in your browser and lists common problems with page numbers. The file is not uploaded. It is a first look, not a test against WCAG or PDF/UA, and it cannot tell whether MathML is attached to a formula.
+
 ## Found an equation that should convert?
 
 Please open an issue with the LaTeX. If you use a screen reader and something reads badly, we would like to know that too.
