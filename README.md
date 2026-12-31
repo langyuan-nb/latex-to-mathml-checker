@@ -5,7 +5,8 @@ Paste a page of LaTeX and see how many of its equations convert to MathML, and w
 Try it: https://langyuan.pages.dev/latex-to-mathml
 
 - It runs in your browser. The text is not uploaded.
-- It reads `$...$`, `$$...$$`, `\(...\)`, `\[...\]` and the common amsmath environments.
+- It reads `$...$`, `$$...$$`, `\(...\)`, `\[...\]`, `displaymath`, `math` and the common amsmath environments.
+- It skips code samples (`verbatim`, `lstlisting`, `minted`, `\verb`), so a `$` in a listing is not counted as an equation.
 - It reads your own `\newcommand`, `\def` and `\DeclareMathOperator` lines, including commands with a default first argument such as `\newcommand{\norm}[2][2]{...}`. `\def` works with plain parameters (`#1#2`) only.
 - Each equation that fails is shown with the reason.
 
@@ -20,10 +21,6 @@ We used Section 1.3 of *Basic Analysis* by Jiří Lebl, an openly licensed textb
 A conversion without errors does not prove that the MathML means what the author meant. Compare each result with your original.
 
 To make a whole tagged PDF from LaTeX, see our worked example: [textbook-to-accessible-pdf](https://github.com/langyuan-nb/textbook-to-accessible-pdf).
-
-## If you only have the PDF
-
-Our [quick PDF accessibility check](https://langyuan.pages.dev/pdf-check) opens a PDF in your browser and lists common problems with page numbers. The file is not uploaded. It is a first look, not a test against WCAG or PDF/UA, and it cannot tell whether MathML is attached to a formula.
 
 ## Found an equation that should convert?
 

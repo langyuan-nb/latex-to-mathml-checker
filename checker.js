@@ -68,14 +68,19 @@
     }
     return r;
   }
+  // leave out code samples, where $ and \\[ are not maths
+  function withoutCode(s) {
+    return s.replace(/\\begin\{(verbatim|Verbatim|lstlisting|minted|comment)(\*?)\}[\s\S]*?\\end\{\1\2\}/g, " ")
+      .replace(/\\(?:verb\*?|lstinline)([^\sA-Za-z0-9*{\[])[^\n]*?\1/g, " ");
+  }
   function find(s) {
-    const re = /\\begin\{((?:equation|align|alignat|gather|multline|eqnarray|flalign)\*?)\}[\s\S]*?\\end\{\1\}|\$\$([\s\S]+?)\$\$|(?<!\\)\\\[([\s\S]+?)\\\]|(?<!\\)\\\(([\s\S]+?)\\\)|(?<!\\)\$((?:\\[\s\S]|[^$\\])+)\$/g;
+    const re = /\\begin\{((?:equation|align|alignat|gather|multline|eqnarray|flalign)\*?)\}[\s\S]*?\\end\{\1\}|\\begin\{(displaymath|math)\}([\s\S]*?)\\end\{\2\}|\$\$([\s\S]+?)\$\$|(?<!\\)\\\[([\s\S]+?)\\\]|(?<!\\)\\\(([\s\S]+?)\\\)|(?<!\\)\$((?:\\[\s\S]|[^$\\])+)\$/g;
     const r = []; let m;
-    while ((m = re.exec(s))) r.push({ tex: m[2] || m[3] || m[4] || m[5] || m[0], display: !(m[4] || m[5]) });
+    while ((m = re.exec(s))) r.push({ tex: m[3] || m[4] || m[5] || m[6] || m[7] || m[0], display: !(m[6] || m[7] || m[2] === "math") });
     return r;
   }
   function check() {
-    const text = $("src").value.replace(/(^|[^\\])%.*$/gm, "$1");
+    const text = withoutCode($("src").value).replace(/(^|[^\\])%.*$/gm, "$1");
     const [defs, body] = definitions(text);
     let eqs = find(body);
     const plain = !eqs.length && body.trim();
